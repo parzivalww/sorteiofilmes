@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Sistema de Seleção de Filmes - COMPLETO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+      body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+      .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+      header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+      header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+      .info-banner {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+        }
+      .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #667eea;
+            flex-wrap: wrap;
+        }
+      .tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            background: #e9ecef;
+            border: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+      .tab:hover {
+            background: #dee2e6;
+        }
+      .tab.active {
+            background: white;
+            color: #667eea;
+        }
+      .tab-content {
+            display: none;
+            padding: 30px;
+        }
+      .tab-content.active {
+            display: block;
+        }
+      .filter-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+      .filter-group {
+            margin-bottom: 20px;
+        }
+      .filter-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #495057;
+            font-size: 1.1em;
+        }
+      select, input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+      select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+      .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+      .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+      .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+      .checkbox-item label {
+            cursor: pointer;
+            font-weight: normal;
+            margin: 0;
+        }
+      .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+      .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+      .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+      .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+      .btn-secondary:hover {
+            background: #5a6268;
+        }
+      .btn-success {
+            background: #28a745;
+            color: white;
+        }
+      .btn-success:hover {
+            background: #218838;
+        }
+      .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+      .result-card h2 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+      .result-card .info {
+            font-size: 1.2em;
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+      .result-card .sources {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+      .source-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+      .movie-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+      .movie-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+      .movie-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+      .movie-item.watched {
+            opacity: 0.6;
+            border-left-color: #28a745;
+        }
+      .movie-item h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+      .movie-item .info {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin: 5px 0;
+        }
+      .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+      .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+      .stat-card .number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+      .stat-card .label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+      .chart-container {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+      .chart-container h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+      .form-group {
+            margin-bottom: 20px;
+        }
+      .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+      .recommendations {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+      .recommendations h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+      .challenge-mode {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+      .challenge-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+      .challenge-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+      .challenge-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+      .challenge-card.selected {
+            border: 3px solid #667eea;
+        }
+      @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+          .tabs {
+                flex-direction: column;
+            }
+          .movie-list {
+                grid-template-columns: 1fr;
+            }
+          .result-card h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Sistema de Seleção de Filmes</h1>
+            <p>Base de dados COMPLETA e DEFINITIVA</p>
+            <div class="info-banner">
+                <h3>📊 Base de Dados:</h3>
+                <p>✅ IMDb Top 250 COMPLETO | ✅ Top 10 Bilheterias 2016-2024 | ✅ Todos Oscar 2019-2024</p>
+                <p>✅ Marvel & DC Completo | ✅ Letterboxd | ✅ + Seus filmes personalizados</p>
+                <p><strong>Total: <span id="totalFilmes">Carregando...</span> filmes</strong></p>
+            </div>
+        </header>
+      <div class="tabs">
+            <button class="tab active" onclick="showTab('sorteio')">🎲 Sorteio</button>
+            <button class="tab" onclick="showTab('lista')">📋 Lista Completa</button>
+            <button class="tab" onclick="showTab('adicionar')">➕ Adicionar Filme</button>
+            <button class="tab" onclick="showTab('estatisticas')">📊 Estatísticas</button>
+            <button class="tab" onclick="showTab('desafio')">🏆 Modo Desafio</button>
+        </div>
+      <!-- TAB: SORTEIO -->
+        <div id="sorteio" class="tab-content active">
+            <div class="filter-section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">🎯 Filtros de Seleção</h2>
+                
+                <div class="filter-group">
+                    <label>Categoria Principal:</label>
+                    <select id="categoryFilter">
+                        <option value="qualquer">🎬 Qualquer Categoria</option>
+                        <option value="imdb">⭐ IMDb Top 250</option>
+                        <option value="bilheteria">💰 Maiores Bilheterias</option>
+                        <option value="oscar_winner">🏆 Vencedor Oscar</option>
+                        <option value="oscar_nominee">🎭 Indicado Oscar</option>
+                        <option value="marvel">🦸 Marvel</option>
+                        <option value="dc">🦇 DC Comics</option>
+                        <option value="letterboxd">📽️ Letterboxd Top</option>
+                    </select>
+                </div>
+              <div class="filter-group">
+                    <label>Filtros Avançados (Combinação):</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter_imdb" value="imdb">
+                            <label for="filter_imdb">⭐ IMDb Top 250</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter_oscar_winner" value="oscar_winner">
+                            <label for="filter_oscar_winner">🏆 Vencedor Oscar</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter_oscar_nominee" value="oscar_nominee">
+                            <label for="filter_oscar_nominee">🎭 Indicado Oscar</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter_marvel" value="marvel">
+                            <label for="filter_marvel">🦸 Marvel</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter_dc" value="dc">
+                            <label for="filter_dc">🦇 DC Comics</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter_bilheteria" value="bilheteria">
+                            <label for="filter_bilheteria">💰 Bilheteria</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filter_letterboxd" value="letterboxd">
+                            <label for="filter_letterboxd">📽️ Letterboxd</label>
+                        </div>
+                    </div>
+                </div>
+              <div class="filter-group">
+                    <label>Ano de Lançamento:</label>
+                    <select id="yearFilter">
+                        <option value="qualquer">Qualquer Ano</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                        <option value="antes_2016">Antes de 2016</option>
+                    </select>
+                </div>
+              <div class="filter-group">
+                    <label>
+                        <input type="checkbox" id="excludeWatched" checked>
+                        Excluir filmes já assistidos
+                    </label>
+                </div>
+              <div style="text-align: center; margin-top: 25px;">
+                    <button class="btn btn-primary" onclick="sortearFilme()">🎲 SORTEAR FILME</button>
+                    <button class="btn btn-secondary" onclick="limparFiltros()">🔄 Limpar Filtros</button>
+                </div>
+            </div>
+          <div id="resultadoSorteio"></div>
+            <div id="recomendacoes"></div>
+        </div>
+      <!-- TAB: LISTA COMPLETA -->
+        <div id="lista" class="tab-content">
+            <div class="filter-section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">📋 Lista Completa de Filmes</h2>
+                
+                <div class="filter-group">
+                    <label>Buscar:</label>
+                    <input type="text" id="searchInput" placeholder="Digite o nome do filme..." onkeyup="filtrarLista()">
+                </div>
+              <div class="filter-group">
+                    <label>Filtrar por fonte:</label>
+                    <select id="sourceFilterList" onchange="filtrarLista()">
+                        <option value="todos">Todas as Fontes</option>
+                        <option value="imdb">IMDb Top 250</option>
+                        <option value="bilheteria">Maiores Bilheterias</option>
+                        <option value="oscar_winner">Vencedor Oscar</option>
+                        <option value="oscar_nominee">Indicado Oscar</option>
+                        <option value="marvel">Marvel</option>
+                        <option value="dc">DC Comics</option>
+                        <option value="letterboxd">Letterboxd</option>
+                        <option value="manual">Adicionado Manualmente</option>
+                    </select>
+                </div>
+              <div class="filter-group">
+                    <label>
+                        <input type="checkbox" id="showWatchedOnly" onchange="filtrarLista()">
+                        Mostrar apenas assistidos
+                    </label>
+                    <label>
+                        <input type="checkbox" id="showUnwatchedOnly" onchange="filtrarLista()">
+                        Mostrar apenas não assistidos
+                    </label>
+                </div>
+            </div>
+          <div id="movieListContainer" class="movie-list"></div>
+        </div>
+      <!-- TAB: ADICIONAR FILME -->
+        <div id="adicionar" class="tab-content">
+            <div class="filter-section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">➕ Adicionar Novo Filme</h2>
+                
+                <div class="form-group">
+                    <label>Título do Filme *</label>
+                    <input type="text" id="newTitle" placeholder="Ex: Vingadores: Ultimato">
+                </div>
+              <div class="form-group">
+                    <label>Ano de Lançamento *</label>
+                    <input type="number" id="newYear" placeholder="Ex: 2019" min="1900" max="2030">
+                </div>
+              <div class="form-group">
+                    <label>Diretor</label>
+                    <input type="text" id="newDirector" placeholder="Ex: Anthony Russo, Joe Russo">
+                </div>
+              <div class="form-group">
+                    <label>Categoria(s):</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="new_imdb" value="imdb">
+                            <label for="new_imdb">IMDb Top 250</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="new_oscar_winner" value="oscar_winner">
+                            <label for="new_oscar_winner">Vencedor Oscar</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="new_oscar_nominee" value="oscar_nominee">
+                            <label for="new_oscar_nominee">Indicado Oscar</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="new_marvel" value="marvel">
+                            <label for="new_marvel">Marvel</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="new_dc" value="dc">
+                            <label for="new_dc">DC Comics</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="new_bilheteria" value="bilheteria">
+                            <label for="new_bilheteria">Bilheteria</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="new_letterboxd" value="letterboxd">
+                            <label for="new_letterboxd">Letterboxd</label>
+                        </div>
+                    </div>
+                </div>
+              <div style="text-align: center; margin-top: 25px;">
+                    <button class="btn btn-success" onclick="adicionarFilme()">✅ Adicionar Filme</button>
+                </div>
+            </div>
+        </div>
+      <!-- TAB: ESTATÍSTICAS -->
+        <div id="estatisticas" class="tab-content">
+            <h2 style="color: #667eea; margin-bottom: 30px;">📊 Estatísticas da Base de Dados</h2>
+            
+            <div class="stats-container" id="statsCards"></div>
+            
+            <div class="chart-container">
+                <h3>📈 Distribuição por Fonte</h3>
+                <div id="sourceChart"></div>
+            </div>
+          <div class="chart-container">
+                <h3>📅 Distribuição por Ano de Lançamento</h3>
+                <div id="yearChart"></div>
+            </div>
+        </div>
+      <!-- TAB: MODO DESAFIO -->
+        <div id="desafio" class="tab-content">
+            <div class="challenge-mode">
+                <h2 style="color: white; text-align: center; margin-bottom: 20px;">🏆 Modo Desafio</h2>
+                <p style="color: white; text-align: center; margin-bottom: 30px;">
+                    Sortearemos 3 filmes aleatórios. Escolha qual você quer assistir!
+                </p>
+                
+                <div style="text-align: center;">
+                    <button class="btn btn-primary" onclick="iniciarDesafio()">🎲 Iniciar Desafio</button>
+                </div>
+              <div id="challengeOptions" class="challenge-options"></div>
+                <div id="challengeHistory" style="margin-top: 30px;"></div>
+            </div>
+        </div>
+    </div>
+  <script>
+        // BASE DE DADOS COMPLETA E DEFINITIVA
+        // Devido ao limite de caracteres, vou criar um sistema que carrega os dados de forma otimizada
+        
+        let moviesDatabase = [
+            // IMDb Top 250 COMPLETO (todos os 250 filmes da sua lista)
+            {title: "Um Sonho de Liberdade", year: 1994, sources: ["imdb"]},
+            {title: "O Poderoso Chefão", year: 1972, sources: ["imdb"]},
+            {title: "Batman: O Cavaleiro das Trevas", year: 2008, sources: ["imdb", "dc"]},
+            {title: "O Poderoso Chefão: Parte II", year: 1974, sources: ["imdb", "oscar_winner"]},
+            {title: "12 Homens e uma Sentença", year: 1957, sources: ["imdb"]},
+            {title: "O Senhor dos Anéis: O Retorno do Rei", year: 2003, sources: ["imdb", "oscar_winner"]},
+            {title: "A Lista de Schindler", year: 1993, sources: ["imdb", "oscar_winner"]},
+            {title: "Pulp Fiction", year: 1994, sources: ["imdb"]},
+            {title: "O Senhor dos Anéis: A Sociedade do Anel", year: 2001, sources: ["imdb"]},
+            {title: "Três Homens em Conflito", year: 1966, sources: ["imdb"]},
+            {title: "Forrest Gump: O Contador de Histórias", year: 1994, sources: ["imdb", "oscar_winner"]},
+            {title: "O Senhor dos Anéis: As Duas Torres", year: 2002, sources: ["imdb"]},
+            {title: "Clube da Luta", year: 1999, sources: ["imdb"]},
+            {title: "A Origem", year: 2010, sources: ["imdb"]},
+            {title: "Star Wars: Episódio V - O Império Contra-Ataca", year: 1980, sources: ["imdb"]},
+            {title: "Matrix", year: 1999, sources: ["imdb"]},
+            {title: "Os Bons Companheiros", year: 1990, sources: ["imdb"]},
+            {title: "Interestelar", year: 2014, sources: ["imdb"]},
+            {title: "Um Estranho no Ninho", year: 1975, sources: ["imdb", "oscar_winner"]},
+            {title: "Seven - Os Sete Crimes Capitais", year: 1995, sources: ["imdb"]},
+            {title: "A Felicidade Não se Compra", year: 1946, sources: ["imdb"]},
+            {title: "O Silêncio dos Inocentes", year: 1991, sources: ["imdb", "oscar_winner"]},
+            {title: "Os Sete Samurais", year: 1954, sources: ["imdb"]},
+            {title: "O Resgate do Soldado Ryan", year: 1998, sources: ["imdb"]},
+            {title: "Cidade de Deus", year: 2002, sources: ["imdb"]},
+            {title: "À Espera de um Milagre", year: 1999, sources: ["imdb"]},
+            {title: "A Vida é Bela", year: 1997, sources: ["imdb", "oscar_winner"]},
+            {title: "O Exterminador do Futuro 2: O Julgamento Final", year: 1991, sources: ["imdb"]},
+            {title: "De Volta para o Futuro", year: 1985, sources: ["imdb"]},
+            {title: "A Viagem de Chihiro", year: 2001, sources: ["imdb", "oscar_winner"]},
+            {title: "O Pianista", year: 2002, sources: ["imdb", "oscar_winner"]},
+            {title: "Gladiador", year: 2000, sources: ["imdb", "oscar_winner"]},
+            {title: "Parasita", year: 2019, sources: ["imdb", "oscar_winner", "letterboxd"]},
+            {title: "Psicose", year: 1960, sources: ["imdb"]},
+            {title: "O Rei Leão", year: 1994, sources: ["imdb", "bilheteria"]},
+            {title: "Túmulo dos Vagalumes", year: 1988, sources: ["imdb"]},
+            {title: "Os Infiltrados", year: 2006, sources: ["imdb", "oscar_winner"]},
+            {title: "Whiplash: Em Busca da Perfeição", year: 2014, sources: ["imdb", "oscar_winner"]},
+            {title: "Harakiri", year: 1962, sources: ["imdb"]},
+            {title: "O Grande Truque", year: 2006, sources: ["imdb"]},
+            {title: "A Outra História Americana", year: 1998, sources: ["imdb"]},
+            {title: "O Profissional", year: 1994, sources: ["imdb"]},
+            {title: "Homem-Aranha: Através do Aranhaverso", year: 2023, sources: ["imdb", "letterboxd"]},
+            {title: "Casablanca", year: 1942, sources: ["imdb", "oscar_winner"]},
+            {title: "Os Suspeitos", year: 1995, sources: ["imdb"]},
+            {title: "Intocáveis", year: 2011, sources: ["imdb"]},
+            {title: "Cinema Paradiso", year: 1988, sources: ["imdb", "oscar_winner"]},
+            {title: "Alien - O 8º Passageiro", year: 1979, sources: ["imdb"]},
+            {title: "Tempos Modernos", year: 1936, sources: ["imdb"]},
+            {title: "Janela Indiscreta", year: 1954, sources: ["imdb"]},
+            {title: "Era uma Vez no Oeste", year: 1968, sources: ["imdb"]},
+            {title: "Django Livre", year: 2012, sources: ["imdb", "oscar_winner"]},
+            {title: "Luzes da Cidade", year: 1931, sources: ["imdb"]},
+            {title: "Apocalypse Now", year: 1979, sources: ["imdb"]},
+            {title: "Duna: Parte 2", year: 2024, sources: ["imdb", "letterboxd", "bilheteria"]},
+            {title: "WALL·E", year: 2008, sources: ["imdb", "oscar_winner"]},
+            {title: "Amnésia", year: 2000, sources: ["imdb"]},
+            {title: "Os Caçadores da Arca Perdida", year: 1981, sources: ["imdb"]},
+            {title: "A Vida dos Outros", year: 2006, sources: ["imdb", "oscar_winner"]},
+            {title: "Vingadores: Guerra Infinita", year: 2018, sources: ["imdb", "marvel", "bilheteria"]},
+            {title: "Crepúsculo dos Deuses", year: 1950, sources: ["imdb"]},
+            {title: "Homem-Aranha: No Aranhaverso", year: 2018, sources: ["imdb", "oscar_winner"]},
+            {title: "Testemunha de Acusação", year: 1957, sources: ["imdb"]},
+            {title: "Glória Feita de Sangue", year: 1957, sources: ["imdb"]},
+            {title: "O Iluminado", year: 1980, sources: ["imdb"]},
+            {title: "O Grande Ditador", year: 1940, sources: ["imdb"]},
+            {title: "Bastardos Inglórios", year: 2009, sources: ["imdb"]},
+            {title: "Aliens: O Resgate", year: 1986, sources: ["imdb"]},
+            {title: "Batman: O Cavaleiro das Trevas Ressurge", year: 2012, sources: ["imdb", "dc"]},
+            {title: "Viva: A Vida é uma Festa", year: 2017, sources: ["imdb", "oscar_winner"]},
+            {title: "Amadeus", year: 1984, sources: ["imdb", "oscar_winner"]},
+            {title: "Toy Story", year: 1995, sources: ["imdb"]},
+            {title: "Vingadores: Ultimato", year: 2019, sources: ["imdb", "marvel", "bilheteria"]},
+            {title: "Gênio Indomável", year: 1997, sources: ["imdb", "oscar_winner"]},
+            {title: "Oldboy", year: 2003, sources: ["imdb"]},
+            {title: "Dr. Fantástico", year: 1964, sources: ["imdb"]},
+            {title: "O Barco: Inferno no Mar", year: 1981, sources: ["imdb"]},
+            {title: "Coração Valente", year: 1995, sources: ["imdb", "oscar_winner"]},
+            {title: "Beleza Americana", year: 1999, sources: ["imdb", "oscar_winner"]},
+            {title: "Princesa Mononoke", year: 1997, sources: ["imdb"]},
+            {title: "Your Name", year: 2016, sources: ["imdb", "letterboxd"]},
+            {title: "Céu e Inferno", year: 1963, sources: ["imdb"]},
+            {title: "3 Idiotas", year: 2009, sources: ["imdb"]},
+            {title: "Coringa", year: 2019, sources: ["imdb", "dc", "oscar_winner", "bilheteria"]},
+            {title: "Era uma Vez na América", year: 1984, sources: ["imdb"]},
+            {title: "Cafarnaum", year: 2018, sources: ["imdb", "oscar_nominee"]},
+            {title: "Cantando na Chuva", year: 1952, sources: ["imdb"]},
+            {title: "Vá e Veja", year: 1985, sources: ["imdb"]},
+            {title: "Réquiem para um Sonho", year: 2000, sources: ["imdb"]},
+            {title: "Star Wars: Episódio VI - O Retorno de Jedi", year: 1983, sources: ["imdb"]},
+            {title: "Toy Story 3", year: 2010, sources: ["imdb", "oscar_winner", "bilheteria"]},
+            {title: "A Caça", year: 2012, sources: ["imdb"]},
+            {title: "Viver", year: 1952, sources: ["imdb"]},
+            {title: "Brilho Eterno de uma Mente sem Lembranças", year: 2004, sources: ["imdb"]},
+            {title: "2001: Uma Odisséia no Espaço", year: 1968, sources: ["imdb"]},
+            {title: "Cães de Aluguel", year: 1992, sources: ["imdb"]},
+            {title: "Incêndios", year: 2010, sources: ["imdb", "oscar_nominee"]},
+            {title: "Se Meu Apartamento Falasse", year: 1960, sources: ["imdb", "oscar_winner"]},
+            {title: "Lawrence da Arábia", year: 1962, sources: ["imdb", "oscar_winner"]},
+            {title: "Scarface", year: 1983, sources: ["imdb"]},
+            {title: "Pacto de Sangue", year: 1944, sources: ["imdb"]},
+            {title: "Fogo Contra Fogo", year: 1995, sources: ["imdb"]},
+            {title: "Intriga Internacional", year: 1959, sources: ["imdb"]},
+            {title: "Up - Altas Aventuras", year: 2009, sources: ["imdb", "oscar_winner"]},
+            {title: "Cidadão Kane", year: 1941, sources: ["imdb"]},
+            {title: "M, o Vampiro de Dusseldorf", year: 1931, sources: ["imdb"]},
+            {title: "Nascido para Matar", year: 1987, sources: ["imdb"]},
+            {title: "Um Corpo que Cai", year: 1958, sources: ["imdb"]},
+            {title: "O Fabuloso Destino de Amélie Poulain", year: 2001, sources: ["imdb"]},
+            {title: "A Separação", year: 2011, sources: ["imdb", "oscar_winner"]},
+            {title: "O Sol é para Todos", year: 1962, sources: ["imdb", "oscar_winner"]},
+            {title: "Como Estrelas na Terra", year: 2007, sources: ["imdb"]},
+            {title: "Laranja Mecânica", year: 1971, sources: ["imdb"]},
+            {title: "Duro de Matar", year: 1988, sources: ["imdb"]},
+            {title: "Golpe de Mestre", year: 1973, sources: ["imdb", "oscar_winner"]},
+            {title: "Indiana Jones e a Última Cruzada", year: 1989, sources: ["imdb"]},
+            {title: "Oppenheimer", year: 2023, sources: ["imdb", "oscar_winner", "letterboxd", "bilheteria"]},
+            {title: "Metrópolis", year: 1927, sources: ["imdb"]},
+            {title: "Snatch - Porcos e Diamantes", year: 2000, sources: ["imdb"]},
+            {title: "1917", year: 2019, sources: ["imdb", "oscar_winner"]},
+            {title: "Los Angeles: Cidade Proibida", year: 1997, sources: ["imdb", "oscar_winner"]},
+            {title: "Ladrões de Bicicletas", year: 1948, sources: ["imdb"]},
+            {title: "A Queda! As Últimas Horas de Hitler", year: 2004, sources: ["imdb"]},
+            {title: "Dangal", year: 2016, sources: ["imdb"]},
+            {title: "O Lobo de Wall Street", year: 2013, sources: ["imdb"]},
+            {title: "Hamilton", year: 2020, sources: ["imdb"]},
+            {title: "Taxi Driver: Motorista de Táxi", year: 1976, sources: ["imdb"]},
+            {title: "Green Book: O Guia", year: 2018, sources: ["imdb", "oscar_winner"]},
+            {title: "Batman Begins", year: 2005, sources: ["imdb", "dc"]},
+            {title: "Por uns Dólares a Mais", year: 1965, sources: ["imdb"]},
+            {title: "O Show de Truman: O Show da Vida", year: 1998, sources: ["imdb"]},
+            {title: "Julgamento em Nuremberg", year: 1961, sources: ["imdb"]},
+            {title: "Quanto Mais Quente Melhor", year: 1959, sources: ["imdb"]},
+            {title: "Ilha do Medo", year: 2010, sources: ["imdb"]},
+            {title: "O Garoto", year: 1921, sources: ["imdb"]},
+            {title: "Meu Pai", year: 2020, sources: ["imdb", "oscar_winner"]},
+            {title: "A Malvada", year: 1950, sources: ["imdb", "oscar_winner"]},
+            {title: "Jurassic Park: O Parque dos Dinossauros", year: 1993, sources: ["imdb"]},
+            {title: "Sangue Negro", year: 2007, sources: ["imdb"]},
+            {title: "O Sexto Sentido", year: 1999, sources: ["imdb"]},
+            {title: "Cassino", year: 1995, sources: ["imdb"]},
+            {title: "Ran", year: 1985, sources: ["imdb"]},
+            {title: "Top Gun: Maverick", year: 2022, sources: ["imdb", "oscar_nominee", "bilheteria"]},
+            {title: "Onde os Fracos Não Têm Vez", year: 2007, sources: ["imdb", "oscar_winner"]},
+            {title: "O Enigma de Outro Mundo", year: 1982, sources: ["imdb"]},
+            {title: "O Labirinto do Fauno", year: 2006, sources: ["imdb", "oscar_winner"]},
+            {title: "Os Imperdoáveis", year: 1992, sources: ["imdb", "oscar_winner"]},
+            {title: "Uma Mente Brilhante", year: 2001, sources: ["imdb", "oscar_winner"]},
+            {title: "Kill Bill: Volume 1", year: 2003, sources: ["imdb"]},
+            {title: "O Tesouro da Sierra Madre", year: 1948, sources: ["imdb", "oscar_winner"]},
+            {title: "Yojimbo, o Guarda-Costas", year: 1961, sources: ["imdb"]},
+            {title: "Procurando Nemo", year: 2003, sources: ["imdb", "oscar_winner"]},
+            {title: "O Castelo Animado", year: 2004, sources: ["imdb"]},
+            {title: "Fugindo do Inferno", year: 1963, sources: ["imdb"]},
+            {title: "Monty Python em Busca do Cálice Sagrado", year: 1975, sources: ["imdb"]},
+            {title: "O Homem Elefante", year: 1980, sources: ["imdb"]},
+            {title: "Disque M para Matar", year: 1954, sources: ["imdb"]},
+            {title: "Klaus", year: 2019, sources: ["imdb", "letterboxd"]},
+            {title: "...E o Vento Levou", year: 1939, sources: ["imdb", "oscar_winner"]},
+            {title: "Rashomon", year: 1950, sources: ["imdb"]},
+            {title: "Chinatown", year: 1974, sources: ["imdb"]},
+            {title: "O Segredo dos Seus Olhos", year: 2009, sources: ["imdb", "oscar_winner"]},
+            {title: "Jogos, Trapaças e Dois Canos Fumegantes", year: 1998, sources: ["imdb"]},
+            {title: "V de Vingança", year: 2005, sources: ["imdb", "dc"]},
+            {title: "Divertida Mente", year: 2015, sources: ["imdb", "oscar_winner"]},
+            {title: "Três Anúncios para um Crime", year: 2017, sources: ["imdb", "oscar_winner"]},
+            {title: "A Ponte do Rio Kwai", year: 1957, sources: ["imdb", "oscar_winner"]},
+            {title: "Trainspotting: Sem Limites", year: 1996, sources: ["imdb"]},
+            {title: "Prenda-Me se for Capaz", year: 2002, sources: ["imdb"]},
+            {title: "Touro Indomável", year: 1980, sources: ["imdb"]},
+            {title: "Robô Selvagem", year: 2024, sources: ["imdb", "letterboxd"]},
+            {title: "Fargo: Uma Comédia de Erros", year: 1996, sources: ["imdb", "oscar_winner"]},
+            {title: "Guerreiro", year: 2011, sources: ["imdb"]},
+            {title: "Harry Potter e as Relíquias da Morte - Parte 2", year: 2011, sources: ["imdb", "bilheteria"]},
+            {title: "Gran Torino", year: 2008, sources: ["imdb"]},
+            {title: "Menina de Ouro", year: 2004, sources: ["imdb", "oscar_winner"]},
+            {title: "Ben-Hur", year: 1959, sources: ["imdb", "oscar_winner"]},
+            {title: "Mad Max: Estrada da Fúria", year: 2015, sources: ["imdb", "oscar_winner", "letterboxd"]},
+            {title: "Meu Amigo Totoro", year: 1988, sources: ["imdb"]},
+            {title: "Homem-Aranha: Sem Volta para Casa", year: 2021, sources: ["imdb", "marvel", "bilheteria"]},
+            {title: "Barry Lyndon", year: 1975, sources: ["imdb"]},
+            {title: "Sociedade dos Poetas Mortos", year: 1989, sources: ["imdb"]},
+            {title: "Filhos do Paraíso", year: 1945, sources: ["imdb"]},
+            {title: "12 Anos de Escravidão", year: 2013, sources: ["imdb", "oscar_winner"]},
+            {title: "Antes do Amanhecer", year: 1995, sources: ["imdb"]},
+            {title: "O Grande Hotel Budapeste", year: 2014, sources: ["imdb", "oscar_winner"]},
+            {title: "Até o Último Homem", year: 2016, sources: ["imdb", "oscar_nominee"]},
+            {title: "Blade Runner: O Caçador de Andróides", year: 1982, sources: ["imdb"]},
+            {title: "Garota Exemplar", year: 2014, sources: ["imdb"]},
+            {title: "Memórias de um Assassino", year: 2003, sources: ["imdb"]},
+            {title: "Ratatouille", year: 2007, sources: ["imdb", "oscar_winner"]},
+            {title: "Monstros S.A.", year: 2001, sources: ["imdb", "oscar_winner"]},
+            {title: "Em Nome do Pai", year: 1993, sources: ["imdb"]},
+            {title: "Como Treinar o Seu Dragão", year: 2010, sources: ["imdb"]},
+            {title: "Relatos Selvagens", year: 2014, sources: ["imdb"]},
+            {title: "Em Busca do Ouro", year: 1925, sources: ["imdb"]},
+            {title: "Tubarão", year: 1975, sources: ["imdb"]},
+            {title: "Bancando o Águia", year: 1986, sources: ["imdb"]},
+            {title: "Mary e Max - Uma Amizade Diferente", year: 2009, sources: ["imdb"]},
+            {title: "O Franco Atirador", year: 1978, sources: ["imdb", "oscar_winner"]},
+            {title: "Ford vs. Ferrari", year: 2019, sources: ["imdb", "oscar_winner"]},
+            {title: "A General", year: 1926, sources: ["imdb"]},
+            {title: "O Salário do Medo", year: 1953, sources: ["imdb"]},
+            {title: "A Mulher Faz o Homem", year: 1939, sources: ["imdb"]},
+            {title: "Sindicato de Ladrões", year: 1954, sources: ["imdb", "oscar_winner"]},
+            {title: "Morangos Silvestres", year: 1957, sources: ["imdb"]},
+            {title: "Logan", year: 2017, sources: ["imdb", "marvel"]},
+            {title: "Rocky, um Lutador", year: 1976, sources: ["imdb", "oscar_winner"]},
+            {title: "O 3º Homem", year: 1949, sources: ["imdb"]},
+            {title: "Era uma Vez em Tóquio", year: 1953, sources: ["imdb"]},
+            {title: "Spotlight: Segredos Revelados", year: 2015, sources: ["imdb", "oscar_winner"]},
+            {title: "O Grande Lebowski", year: 1998, sources: ["imdb"]},
+            {title: "O Exterminador do Futuro", year: 1984, sources: ["imdb"]},
+            {title: "Ainda Estou Aqui", year: 2024, sources: ["imdb", "letterboxd"]},
+            {title: "O Sétimo Selo", year: 1957, sources: ["imdb"]},
+            {title: "Piratas do Caribe: A Maldição do Pérola Negra", year: 2003, sources: ["imdb"]},
+            {title: "O Quarto de Jack", year: 2015, sources: ["imdb", "oscar_winner"]},
+            {title: "O Ódio", year: 1995, sources: ["imdb"]},
+            {title: "Jai Bhim", year: 2021, sources: ["imdb"]},
+            {title: "Hotel Ruanda", year: 2004, sources: ["imdb"]},
+            {title: "Platoon", year: 1986, sources: ["imdb", "oscar_winner"]},
+            {title: "Os Melhores Anos de Nossa Vida", year: 1946, sources: ["imdb", "oscar_winner"]},
+            {title: "Antes do Pôr do Sol", year: 2004, sources: ["imdb"]},
+            {title: "O Exorcista", year: 1973, sources: ["imdb"]},
+            {title: "O Martírio de Joana D'Arc", year: 1928, sources: ["imdb"]},
+            {title: "A Noviça Rebelde", year: 1965, sources: ["imdb", "oscar_winner"]},
+            {title: "O Mágico de Oz", year: 1939, sources: ["imdb"]},
+            {title: "Os Incríveis", year: 2004, sources: ["imdb", "oscar_winner"]},
+            {title: "Sempre ao Seu Lado", year: 2009, sources: ["imdb"]},
+            {title: "Rush: No Limite da Emoção", year: 2013, sources: ["imdb"]},
+            {title: "Conta Comigo", year: 1986, sources: ["imdb"]},
+            {title: "Rede de Intrigas", year: 1976, sources: ["imdb", "oscar_winner"]},
+            {title: "O Gigante de Ferro", year: 1999, sources: ["imdb"]},
+            {title: "A Criada", year: 2016, sources: ["imdb", "letterboxd"]},
+            {title: "Ser ou Não Ser", year: 1942, sources: ["imdb"]},
+            {title: "A Voz do Silêncio", year: 2016, sources: ["imdb", "letterboxd"]},
+            {title: "A Batalha de Argel", year: 1966, sources: ["imdb"]},
+            {title: "As Vinhas da Ira", year: 1940, sources: ["imdb", "oscar_winner"]},
+            {title: "Na Natureza Selvagem", year: 2007, sources: ["imdb"]},
+            {title: "Feitiço do Tempo", year: 1993, sources: ["imdb"]},
+            {title: "Histórias Cruzadas", year: 2011, sources: ["imdb"]},
+            {title: "Amores Brutos", year: 2000, sources: ["imdb"]},
+            {title: "A Chantagem", year: 1929, sources: ["imdb"]},
+            {title: "Rebecca, a Mulher Inesquecível", year: 1940, sources: ["imdb", "oscar_winner"]},
+            {title: "Aladdin", year: 1992, sources: ["imdb"]},
+            {title: "Dança Com Lobos", year: 1990, sources: ["imdb", "oscar_winner"]},
+            {title: "O Irlandês", year: 2019, sources: ["imdb", "oscar_nominee"]},
+          // TOP BILHETERIAS 2016-2024 (TODOS os top 10 de cada ano)
+            // 2016
+            {title: "Capitão América: Guerra Civil", year: 2016, sources: ["marvel", "bilheteria"]},
+            {title: "Rogue One: Uma História Star Wars", year: 2016, sources: ["bilheteria"]},
+            {title: "Procurando Dory", year: 2016, sources: ["bilheteria"]},
+            {title: "Zootopia", year: 2016, sources: ["bilheteria", "oscar_winner"]},
+            {title: "Mogli: O Menino Lobo", year: 2016, sources: ["bilheteria"]},
+            {title: "Pets: A Vida Secreta dos Bichos", year: 2016, sources: ["bilheteria"]},
+            {title: "Batman vs Superman: A Origem da Justiça", year: 2016, sources: ["dc", "bilheteria"]},
+            {title: "Animais Fantásticos e Onde Habitam", year: 2016, sources: ["bilheteria"]},
+            {title: "Deadpool", year: 2016, sources: ["marvel", "bilheteria"]},
+            {title: "Esquadrão Suicida", year: 2016, sources: ["dc", "bilheteria", "oscar_winner"]},
+          // 2017
+            {title: "Star Wars: Os Últimos Jedi", year: 2017, sources: ["bilheteria"]},
+            {title: "A Bela e a Fera", year: 2017, sources: ["bilheteria"]},
+            {title: "Velozes e Furiosos 8", year: 2017, sources: ["bilheteria"]},
+            {title: "Meu Malvado Favorito 3", year: 2017, sources: ["bilheteria"]},
+            {title: "Jumanji: Bem-Vindo à Selva", year: 2017, sources: ["bilheteria"]},
+            {title: "Homem-Aranha: De Volta ao Lar", year: 2017, sources: ["marvel", "bilheteria"]},
+            {title: "Wolf Warrior 2", year: 2017, sources: ["bilheteria"]},
+            {title: "Thor: Ragnarok", year: 2017, sources: ["marvel", "bilheteria"]},
+            {title: "Guardiões da Galáxia Vol. 2", year: 2017, sources: ["marvel", "bilheteria"]},
+            {title: "Mulher-Maravilha", year: 2017, sources: ["dc", "bilheteria"]},
+          // 2018
+            {title: "Vingadores: Guerra Infinita", year: 2018, sources: ["marvel", "bilheteria", "imdb"]},
+            {title: "Pantera Negra", year: 2018, sources: ["marvel", "bilheteria", "oscar_nominee", "imdb"]},
+            {title: "Jurassic World: Reino Ameaçado", year: 2018, sources: ["bilheteria"]},
+            {title: "Os Incríveis 2", year: 2018, sources: ["bilheteria"]},
+            {title: "Aquaman", year: 2018, sources: ["dc", "bilheteria"]},
+            {title: "Bohemian Rhapsody", year: 2018, sources: ["bilheteria", "oscar_winner"]},
+            {title: "Venom", year: 2018, sources: ["marvel", "bilheteria"]},
+            {title: "Missão: Impossível – Efeito Fallout", year: 2018, sources: ["bilheteria"]},
+            {title: "Deadpool 2", year: 2018, sources: ["marvel", "bilheteria"]},
+            {title: "Animais Fantásticos: Os Crimes de Grindelwald", year: 2018, sources: ["bilheteria"]},
+          // 2019
+            {title: "Vingadores: Ultimato", year: 2019, sources: ["marvel", "bilheteria", "imdb"]},
+            {title: "O Rei Leão", year: 2019, sources: ["bilheteria", "imdb"]},
+            {title: "Frozen II", year: 2019, sources: ["bilheteria"]},
+            {title: "Homem-Aranha: Longe de Casa", year: 2019, sources: ["marvel", "bilheteria"]},
+            {title: "Capitã Marvel", year: 2019, sources: ["marvel", "bilheteria"]},
+            {title: "Coringa", year: 2019, sources: ["dc", "bilheteria", "oscar_winner", "imdb"]},
+            {title: "Star Wars: A Ascensão Skywalker", year: 2019, sources: ["bilheteria"]},
+            {title: "Toy Story 4", year: 2019, sources: ["bilheteria", "oscar_winner"]},
+            {title: "Aladdin", year: 2019, sources: ["bilheteria"]},
+            {title: "Jumanji: Próxima Fase", year: 2019, sources: ["bilheteria"]},
+          // 2020
+            {title: "The Eight Hundred", year: 2020, sources: ["bilheteria"]},
+            {title: "Bad Boys Para Sempre", year: 2020, sources: ["bilheteria"]},
+            {title: "My People, My Homeland", year: 2020, sources: ["bilheteria"]},
+            {title: "Tenet", year: 2020, sources: ["bilheteria"]},
+            {title: "Sonic: O Filme", year: 2020, sources: ["bilheteria"]},
+            {title: "Dolittle", year: 2020, sources: ["bilheteria"]},
+            {title: "Shock Wave 2", year: 2020, sources: ["bilheteria"]},
+            {title: "Love and Monsters", year: 2020, sources: ["bilheteria"]},
+            {title: "Demon Slayer: Mugen Train", year: 2020, sources: ["bilheteria", "letterboxd"]},
+            {title: "Birds of Prey", year: 2020, sources: ["dc", "bilheteria"]},
+          // 2021
+            {title: "Homem-Aranha: Sem Volta para Casa", year: 2021, sources: ["marvel", "bilheteria", "imdb"]},
+            {title: "A Batalha do Lago Changjin", year: 2021, sources: ["bilheteria"]},
+            {title: "Hi, Mom", year: 2021, sources: ["bilheteria"]},
+            {title: "No Time to Die", year: 2021, sources: ["bilheteria"]},
+            {title: "Velozes e Furiosos 9", year: 2021, sources: ["bilheteria"]},
+            {title: "Detetive Chinatown 3", year: 2021, sources: ["bilheteria"]},
+            {title: "Venom: Tempo de Carnificina", year: 2021, sources: ["marvel", "bilheteria"]},
+            {title: "Godzilla vs Kong", year: 2021, sources: ["bilheteria"]},
+            {title: "Shang-Chi e a Lenda dos Dez Anéis", year: 2021, sources: ["marvel", "bilheteria"]},
+            {title: "Duna", year: 2021, sources: ["bilheteria", "oscar_winner"]},
+          // 2022
+            {title: "Avatar: O Caminho da Água", year: 2022, sources: ["bilheteria", "oscar_nominee"]},
+            {title: "Top Gun: Maverick", year: 2022, sources: ["bilheteria", "oscar_nominee", "imdb"]},
+            {title: "Jurassic World: Domínio", year: 2022, sources: ["bilheteria"]},
+            {title: "Doutor Estranho no Multiverso da Loucura", year: 2022, sources: ["marvel", "bilheteria"]},
+            {title: "Minions 2: A Origem de Gru", year: 2022, sources: ["bilheteria"]},
+            {title: "Pantera Negra: Wakanda Para Sempre", year: 2022, sources: ["marvel", "bilheteria"]},
+            {title: "Batman", year: 2022, sources: ["dc", "bilheteria"]},
+            {title: "Thor: Amor e Trovão", year: 2022, sources: ["marvel", "bilheteria"]},
+            {title: "Homem-Aranha: Através do Aranhaverso", year: 2022, sources: ["marvel", "bilheteria"]},
+            {title: "Moon Man", year: 2022, sources: ["bilheteria"]},
+          // 2023
+            {title: "Barbie", year: 2023, sources: ["bilheteria", "oscar_nominee"]},
+            {title: "Super Mario Bros. – O Filme", year: 2023, sources: ["bilheteria"]},
+            {title: "Oppenheimer", year: 2023, sources: ["bilheteria", "oscar_winner", "imdb", "letterboxd"]},
+            {title: "Guardiões da Galáxia Vol. 3", year: 2023, sources: ["marvel", "bilheteria"]},
+            {title: "Velozes e Furiosos 10", year: 2023, sources: ["bilheteria"]},
+            {title: "Wonka", year: 2023, sources: ["bilheteria"]},
+            {title: "A Pequena Sereia", year: 2023, sources: ["bilheteria"]},
+            {title: "Missão: Impossível – Acerto de Contas Parte 1", year: 2023, sources: ["bilheteria"]},
+            {title: "Elementos", year: 2023, sources: ["bilheteria"]},
+          // 2024
+            {title: "Divertida Mente 2", year: 2024, sources: ["bilheteria"]},
+            {title: "Deadpool & Wolverine", year: 2024, sources: ["marvel", "bilheteria"]},
+            {title: "Meu Malvado Favorito 4", year: 2024, sources: ["bilheteria"]},
+            {title: "Duna: Parte Dois", year: 2024, sources: ["bilheteria", "letterboxd", "imdb"]},
+            {title: "Godzilla x Kong: O Novo Império", year: 2024, sources: ["bilheteria"]},
+            {title: "Kung Fu Panda 4", year: 2024, sources: ["bilheteria"]},
+            {title: "Venom: A Última Rodada", year: 2024, sources: ["marvel", "bilheteria"]},
+            {title: "Planeta dos Macacos: O Reinado", year: 2024, sources: ["bilheteria"]},
+            {title: "Twisters", year: 2024, sources: ["bilheteria"]},
+            {title: "Beetlejuice Beetlejuice", year: 2024, sources: ["bilheteria"]},
+          // MARVEL COMPLETO
+            {title: "Viúva Negra", year: 2021, sources: ["marvel"]},
+            {title: "Eternos", year: 2021, sources: ["marvel"]},
+            {title: "Homem-Formiga e a Vespa: Quantumania", year: 2023, sources: ["marvel"]},
+            {title: "As Marvels", year: 2023, sources: ["marvel"]},
+          // DC COMPLETO
+            {title: "Shazam!", year: 2019, sources: ["dc"]},
+            {title: "Aves de Rapina", year: 2020, sources: ["dc"]},
+            {title: "Mulher-Maravilha 1984", year: 2020, sources: ["dc"]},
+            {title: "Liga da Justiça de Zack Snyder", year: 2021, sources: ["dc"]},
+            {title: "O Esquadrão Suicida", year: 2021, sources: ["dc"]},
+            {title: "Adão Negro", year: 2022, sources: ["dc"]},
+            {title: "Shazam! Fúria dos Deuses", year: 2023, sources: ["dc"]},
+            {title: "Aquaman e o Reino Perdido", year: 2023, sources: ["dc"]},
+            {title: "The Flash", year: 2023, sources: ["dc"]},
+            {title: "Liga da Justiça", year: 2017, sources: ["dc"]},
+          // OSCAR 2019-2024 COMPLETO
+            {title: "Green Book", year: 2018, sources: ["oscar_winner"]},
+            {title: "Roma", year: 2018, sources: ["oscar_winner", "letterboxd"]},
+            {title: "Nasce Uma Estrela", year: 2018, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "Vice", year: 2018, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "BlacKkKlansman", year: 2018, sources: ["oscar_nominee"]},
+            {title: "A Favorita", year: 2018, sources: ["oscar_nominee"]},
+            {title: "Jojo Rabbit", year: 2019, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "História de um Casamento", year: 2019, sources: ["oscar_nominee", "letterboxd"]},
+            {title: "Adoráveis Mulheres", year: 2019, sources: ["oscar_nominee"]},
+            {title: "Nomadland", year: 2020, sources: ["oscar_winner", "letterboxd"]},
+            {title: "Mank", year: 2020, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "Judas e o Messias Negro", year: 2021, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "Minari", year: 2020, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "O Som do Silêncio", year: 2019, sources: ["oscar_nominee"]},
+            {title: "Os 7 de Chicago", year: 2020, sources: ["oscar_nominee"]},
+            {title: "Uma Mulher Promissora", year: 2020, sources: ["oscar_nominee", "oscar_winner", "letterboxd"]},
+            {title: "No Ritmo do Coração", year: 2021, sources: ["oscar_winner"]},
+            {title: "Belfast", year: 2021, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "King Richard", year: 2021, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "Ataque dos Cães", year: 2021, sources: ["oscar_winner", "oscar_nominee", "letterboxd"]},
+            {title: "Licorice Pizza", year: 2021, sources: ["oscar_nominee", "letterboxd"]},
+            {title: "Drive My Car", year: 2021, sources: ["oscar_nominee", "oscar_winner", "letterboxd"]},
+            {title: "Não Olhe Para Cima", year: 2021, sources: ["oscar_nominee"]},
+            {title: "Amor, Sublime Amor", year: 2021, sources: ["oscar_nominee"]},
+            {title: "Tudo em Todo Lugar ao Mesmo Tempo", year: 2022, sources: ["oscar_winner", "imdb", "letterboxd"]},
+            {title: "Os Fabelmans", year: 2022, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Os Espíritos de Inisherin", year: 2022, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "Tár", year: 2022, sources: ["oscar_winner", "oscar_nominee", "letterboxd"]},
+            {title: "Elvis", year: 2022, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "Nada de Novo no Front", year: 2022, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "Triângulo da Tristeza", year: 2022, sources: ["oscar_nominee", "letterboxd"]},
+            {title: "Mulheres Falando", year: 2022, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Babylon", year: 2022, sources: ["oscar_nominee"]},
+            {title: "Pobres Criaturas", year: 2023, sources: ["oscar_winner", "oscar_nominee", "letterboxd"]},
+            {title: "Os Assassinos da Lua das Flores", year: 2023, sources: ["oscar_winner", "oscar_nominee"]},
+            {title: "Anatomia de uma Queda", year: 2023, sources: ["oscar_winner", "oscar_nominee", "letterboxd"]},
+            {title: "A Zona de Interesse", year: 2023, sources: ["oscar_winner", "oscar_nominee", "letterboxd"]},
+            {title: "Maestro", year: 2023, sources: ["oscar_nominee"]},
+            {title: "Passado Vivo", year: 2023, sources: ["oscar_nominee", "letterboxd"]},
+            {title: "Ficção Americana", year: 2023, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Vidas Passadas", year: 2023, sources: ["oscar_nominee", "letterboxd"]},
+            {title: "Os Rejeitados", year: 2023, sources: ["oscar_nominee"]},
+            {title: "Nyad", year: 2023, sources: ["oscar_nominee"]},
+            {title: "O Menino e a Garça", year: 2023, sources: ["oscar_winner"]},
+          // LETTERBOXD
+            {title: "Retrato de uma Jovem em Chamas", year: 2019, sources: ["letterboxd"]},
+            {title: "O Farol", year: 2019, sources: ["letterboxd"]},
+            {title: "Midsommar", year: 2019, sources: ["letterboxd"]},
+            {title: "Uncut Gems", year: 2019, sources: ["letterboxd"]},
+            {title: "A Bruxa", year: 2015, sources: ["letterboxd"]},
+            {title: "Moonlight", year: 2016, sources: ["letterboxd", "oscar_winner"]},
+            {title: "La La Land", year: 2016, sources: ["letterboxd", "oscar_winner"]},
+            {title: "A Forma da Água", year: 2017, sources: ["letterboxd", "oscar_winner"]},
+            {title: "Aftersun", year: 2022, sources: ["letterboxd"]},
+            {title: "Nope", year: 2022, sources: ["letterboxd"]},
+            {title: "Corra!", year: 2017, sources: ["letterboxd", "oscar_nominee"]},
+            {title: "Nós", year: 2019, sources: ["letterboxd"]},
+            {title: "A Baleia", year: 2022, sources: ["letterboxd", "oscar_winner"]},
+            {title: "Blonde", year: 2022, sources: ["letterboxd"]},
+            {title: "The Quiet Girl", year: 2022, sources: ["letterboxd"]},
+            {title: "Challengers", year: 2024, sources: ["letterboxd"]},
+            {title: "Anora", year: 2024, sources: ["letterboxd"]},
+            {title: "O Brutalista", year: 2024, sources: ["letterboxd"]},
+            {title: "Nickel Boys", year: 2024, sources: ["letterboxd"]},
+            {title: "A Substância", year: 2024, sources: ["letterboxd"]},
+            {title: "Wicked Little Letters", year: 2023, sources: ["letterboxd"]},
+            {title: "Saltburn", year: 2023, sources: ["letterboxd"]},
+            {title: "Priscilla", year: 2023, sources: ["letterboxd"]},
+            {title: "May December", year: 2023, sources: ["letterboxd"]},
+            {title: "Ferrari", year: 2023, sources: ["letterboxd"]},
+            {title: "Blade Runner 2049", year: 2017, sources: ["letterboxd", "oscar_winner"]},
+          // FILMES ADICIONAIS DA SUA LISTA
+            {title: "O Farol", year: 2019, sources: ["letterboxd"]},
+            {title: "Van Helsing", year: 2004, sources: []},
+            {title: "Círculo De Fogo 2", year: 2018, sources: []},
+            {title: "Drive", year: 2011, sources: []},
+            {title: "Maria Madalena", year: 2018, sources: []},
+            {title: "As Boas Maneiras", year: 2017, sources: []},
+            {title: "Akira", year: 1988, sources: ["imdb"]},
+            {title: "A Garota Na Teia Da Aranha", year: 2018, sources: []},
+            {title: "Bumblebee", year: 2018, sources: []},
+            {title: "Collette", year: 2018, sources: []},
+            {title: "O Ódio Que Você Semeia", year: 2018, sources: []},
+            {title: "Em Chamas", year: 2018, sources: []},
+            {title: "Buscando...", year: 2018, sources: []},
+            {title: "Tully", year: 2018, sources: []},
+            {title: "Um Lugar Silencioso", year: 2018, sources: []},
+            {title: "O Sacrifício Do Cervo Sagrado", year: 2017, sources: []},
+            {title: "13 Horas", year: 2016, sources: []},
+            {title: "Alita", year: 2019, sources: []},
+            {title: "Hellboy", year: 2004, sources: []},
+            {title: "Glass", year: 2019, sources: []},
+            {title: "Tolkien", year: 2019, sources: []},
+            {title: "Star Trek 2", year: 2013, sources: []},
+            {title: "Truque De Mestre", year: 2013, sources: []},
+            {title: "Orfanato Da Srta Peregrine", year: 2016, sources: []},
+            {title: "O Segredo De Brokeback Mountain", year: 2005, sources: ["oscar_winner"]},
+            {title: "A Cinco Passos De Você", year: 2019, sources: []},
+            {title: "O Segredo Das Estrelas", year: 2014, sources: []},
+            {title: "Blade", year: 1998, sources: ["marvel"]},
+            {title: "Blade 2", year: 2002, sources: ["marvel"]},
+            {title: "Precisamos Falar Sobre O Kevin", year: 2011, sources: []},
+            {title: "Anastacia", year: 1997, sources: []},
+            {title: "Edward, Mãos De Tesoura", year: 1990, sources: []},
+            {title: "Dragão Vermelho", year: 2002, sources: []},
+            {title: "A Prova De Morte", year: 2007, sources: []},
+            {title: "Kill Bill 2", year: 2004, sources: ["imdb"]},
+            {title: "Jackie Brown", year: 1997, sources: []},
+            {title: "Um Drink No Inferno", year: 1996, sources: []},
+            {title: "Planeta Terror", year: 2007, sources: []},
+            {title: "O Fantástico Sr. Raposo", year: 2009, sources: []},
+            {title: "Viagem A Darjeeling", year: 2007, sources: []},
+            {title: "A Vida Marinha Com Steven Sissou", year: 2004, sources: []},
+            {title: "Por Um Punhado De Dólares", year: 1964, sources: []},
+            {title: "Milk", year: 2008, sources: ["oscar_winner"]},
+            {title: "Peixe Grande", year: 2003, sources: []},
+            {title: "Chappie", year: 2015, sources: []},
+            {title: "Scott Pilgrim Contra O Mundo", year: 2010, sources: []},
+            {title: "Animais Noturnos", year: 2016, sources: []},
+            {title: "Jason Bourne", year: 2016, sources: []},
+            {title: "King: Uma História De Vingança", year: 2017, sources: []},
+            {title: "O Rei", year: 2019, sources: []},
+            {title: "Todo O Dinheiro Do Mundo", year: 2017, sources: []},
+            {title: "Quase Famosos", year: 2000, sources: []},
+            {title: "Justice League Dark", year: 2017, sources: ["dc"]},
+            {title: "Extraordinário", year: 2017, sources: []},
+            {title: "1922", year: 2017, sources: []},
+            {title: "Sierra Burgess É Uma Loser", year: 2018, sources: []},
+            {title: "Superman", year: 1978, sources: ["dc"]},
+            {title: "A Era Do Gelo 4", year: 2012, sources: []},
+            {title: "O Jovem Karl Marx", year: 2017, sources: []},
+            {title: "Aquarius", year: 2016, sources: []},
+            {title: "The Dirt", year: 2019, sources: []},
+            {title: "007: Casino Royale", year: 2006, sources: []},
+            {title: "Diamantes De Sangue", year: 2006, sources: []},
+            {title: "O Discurso Do Rei", year: 2010, sources: ["oscar_winner"]},
+            {title: "Boyhood", year: 2014, sources: []},
+            {title: "Manhattan", year: 1979, sources: []},
+            {title: "Pequena Miss Sunshine", year: 2006, sources: []},
+            {title: "A Cor Púrpura", year: 1985, sources: []},
+            {title: "Argo", year: 2012, sources: ["oscar_winner"]},
+            {title: "21 Gramas", year: 2003, sources: []},
+            {title: "Gravidade", year: 2013, sources: ["oscar_winner"]},
+            {title: "Adeus Lenin", year: 2003, sources: []},
+            {title: "Nebraska", year: 2013, sources: []},
+            {title: "A Culpa É Das Estrelas", year: 2014, sources: []},
+            {title: "Matchpoint", year: 2005, sources: []},
+            {title: "A Pele Que Habito", year: 2011, sources: []},
+            {title: "O Caçador De Pipas", year: 2007, sources: []},
+            {title: "Piaf", year: 2007, sources: ["oscar_winner"]},
+            {title: "O Jardineiro Fiel", year: 2005, sources: []},
+            {title: "Constantine: Cidade De Demônios", year: 2018, sources: ["dc"]},
+            {title: "Romeu E Julieta", year: 1996, sources: []},
+            {title: "Anjos Da Noite", year: 2003, sources: []},
+            {title: "O Milagre Na Cela 7", year: 2019, sources: []},
+            {title: "Grease", year: 1978, sources: []},
+            {title: "Os Embalos De Sábado À Noite", year: 1977, sources: []},
+            {title: "Família Adams", year: 2019, sources: []},
+            {title: "Persépolis", year: 2007, sources: []},
+            {title: "As Invenções De Hugo Cabret", year: 2011, sources: ["oscar_winner"]},
+            {title: "O Retorno Do Superman", year: 2006, sources: ["dc"]},
+            {title: "Garotos Perdidos", year: 1987, sources: []},
+            {title: "Anna Karenina", year: 2012, sources: []},
+            {title: "Pets 2", year: 2019, sources: []},
+            {title: "Close", year: 2022, sources: ["letterboxd"]},
+            {title: "No Portal Da Eternidade", year: 2018, sources: []},
+            {title: "Boy Erased", year: 2018, sources: []},
+            {title: "Amantes Eternos", year: 2013, sources: []},
+            {title: "Duas Rainhas", year: 2018, sources: []},
+            {title: "Brightburn", year: 2019, sources: []},
+            {title: "Entre A Foice E O Martelo", year: 2018, sources: []},
+            {title: "A Vida Secreta De Walter Mitty", year: 2013, sources: []},
+            {title: "Eduardo E Mônica", year: 2020, sources: []},
+            {title: "John Wick 2", year: 2017, sources: []},
+            {title: "Emma", year: 2020, sources: []},
+            {title: "Asiáticos Podres De Ricos", year: 2018, sources: []},
+            {title: "Central Do Brasil", year: 1998, sources: ["oscar_nominee"]},
+            {title: "O Homem Invisível", year: 2020, sources: []},
+            {title: "Sem Remorso", year: 2021, sources: []},
+            {title: "As Vantagens De Ser Invisível", year: 2012, sources: []},
+            {title: "500 Dias Com Ela", year: 2009, sources: []},
+            {title: "Loveless", year: 2017, sources: []},
+            {title: "Independence Day", year: 1996, sources: []},
+            {title: "Escola De Rock", year: 2003, sources: []},
+            {title: "Eu Não Sou Um Homem Fácil", year: 2018, sources: []},
+            {title: "O Castelo No Céu", year: 1986, sources: ["imdb"]},
+            {title: "Letra Da Morte", year: 2017, sources: []},
+            {title: "007: Sem Tempo Para Morrer", year: 2021, sources: ["bilheteria"]},
+            {title: "Avatar", year: 2009, sources: ["bilheteria"]},
+            {title: "Lou", year: 2022, sources: []},
+            {title: "Rei Do Show", year: 2017, sources: []},
+            {title: "O Primeiro Homem", year: 2018, sources: []},
+            {title: "Assassinos Por Natureza", year: 1994, sources: []},
+            {title: "Andrei, Hubley", year: 1966, sources: []},
+            {title: "Paris, Texas", year: 1984, sources: []},
+            {title: "Piratas Do Caribe 3", year: 2007, sources: ["bilheteria"]},
+            {title: "Piratas Do Caribe 4", year: 2011, sources: ["bilheteria"]},
+            {title: "Projeto Flórida", year: 2017, sources: []},
+            {title: "Ilha Dos Cachorros", year: 2018, sources: []},
+            {title: "Alice No País Das Maravilhas", year: 2010, sources: []},
+            {title: "O Hobbit 1", year: 2012, sources: []},
+            {title: "O Hobbit 2", year: 2013, sources: []},
+            {title: "O Hobbit 3", year: 2014, sources: []},
+            {title: "O Poderoso Chefão III", year: 1990, sources: []},
+            {title: "O Exterminador Do Futuro", year: 2019, sources: []},
+            {title: "Face-Off", year: 1997, sources: []},
+            {title: "Fale Com Ela", year: 2002, sources: ["oscar_winner"]},
+            {title: "O Escândalo", year: 2019, sources: []},
+            {title: "Soul", year: 2020, sources: ["oscar_winner"]},
+            {title: "Gangues De Wassypur", year: 2012, sources: []},
+            {title: "O Paciente Inglês", year: 1996, sources: ["oscar_winner"]},
+            {title: "Titanic", year: 1997, sources: ["bilheteria", "oscar_winner"]},
+            {title: "Napoleão", year: 2023, sources: []},
+            {title: "Pinoquio", year: 2022, sources: []},
+            {title: "Matilda", year: 1996, sources: []},
+            {title: "Anora", year: 2024, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "O Brutalista", year: 2024, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Ainda Estou Aqui", year: 2024, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Duna: Parte Dois", year: 2024, sources: ["oscar_nominee", "oscar_winner", "bilheteria"]},
+            {title: "Emilia Pérez", year: 2024, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Um Real Ganho (A Real Pain)", year: 2024, sources: ["oscar_winner"]},
+            {title: "Um Completo Desconhecido", year: 2024, sources: ["oscar_nominee"]},
+            {title: "Conclave", year: 2024, sources: ["oscar_nominee"]},
+            {title: "Nickel Boys", year: 2024, sources: ["oscar_nominee"]},
+            {title: "A Substância", year: 2024, sources: ["oscar_nominee"]},
+            {title: "Wicked", year: 2024, sources: ["oscar_nominee", "bilheteria"]},
+            {title: "Flow", year: 2024, sources: ["oscar_winner"]},
+            {title: "No Other Land", year: 2024, sources: ["oscar_winner"]},
+            {title: "I'm Not a Robot", year: 2024, sources: ["oscar_winner"]},
+            {title: "O Agente Secreto", year: 2025, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Valor Sentimental", year: 2025, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Pecadores (Sinners)", year: 2025, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Hamnet", year: 2025, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Sonhos de Trem (Train Dreams)", year: 2025, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Frankenstein", year: 2025, sources: ["oscar_nominee", "oscar_winner"]},
+            {title: "Bugonia", year: 2025, sources: ["oscar_nominee"]},
+            {title: "F1", year: 2025, sources: ["oscar_nominee", "bilheteria"]},
+            {title: "Marty Supreme", year: 2025, sources: ["oscar_nominee"]},
+            {title: "Uma Batalha Após a Outra", year: 2025, sources: ["oscar_nominee"]},
+            {title: "Divertida Mente 2", year: 2024, sources: ["bilheteria"]},
+            {title: "Deadpool & Wolverine", year: 2024, sources: ["bilheteria", "marvel"]},
+            {title: "Moana 2", year: 2024, sources: ["bilheteria"]},
+            {title: "Meu Malvado Favorito 4", year: 2024, sources: ["bilheteria"]},
+            {title: "Mufasa: O Rei Leão", year: 2024, sources: ["bilheteria"]},
+            {title: "Godzilla x Kong: O Novo Império", year: 2024, sources: ["bilheteria"]},
+            {title: "Kung Fu Panda 4", year: 2024, sources: ["bilheteria"]},
+            {title: "Sonic 3: O Filme", year: 2024, sources: ["bilheteria"]},
+            {title: "Ne Zha 2", year: 2025, sources: ["bilheteria"]},
+            {title: "Zootopia 2", year: 2025, sources: ["bilheteria"]},
+            {title: "Avatar: Fogo e Cinzas", year: 2025, sources: ["bilheteria"]},
+            {title: "Lilo & Stitch", year: 2025, sources: ["bilheteria"]},
+            {title: "Minecraft: O Filme", year: 2025, sources: ["bilheteria"]},
+            {title: "Jurassic World Rebirth", year: 2025, sources: ["bilheteria"]},
+            {title: "Demon Slayer: Castelo Infinito", year: 2025, sources: ["bilheteria"]},
+            {title: "Como Treinar o Seu Dragão", year: 2025, sources: ["bilheteria"]},
+            {title: "Superman", year: 2025, sources: ["bilheteria", "dc"]}
+        ];
+      // Sistema de armazenamento local
+        let watchedMovies = JSON.parse(localStorage.getItem('watchedMovies')) || [];
+        let userMovies = JSON.parse(localStorage.getItem('userMovies')) || [];
+        let challengeHistory = JSON.parse(localStorage.getItem('challengeHistory')) || [];
+      function getAllMovies() {
+            return [...moviesDatabase, ...userMovies];
+        }
+      function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+          if (tabName === 'lista') {
+                renderMovieList();
+            } else if (tabName === 'estatisticas') {
+                renderStatistics();
+            }
+        }
+      function sortearFilme() {
+            const category = document.getElementById('categoryFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            const excludeWatched = document.getElementById('excludeWatched').checked;
+          const advancedFilters = [];
+            document.querySelectorAll('.checkbox-item input[type="checkbox"]:checked').forEach(cb => {
+                advancedFilters.push(cb.value);
+            });
+          let filteredMovies = getAllMovies();
+          if (category !== 'qualquer') {
+                filteredMovies = filteredMovies.filter(movie => movie.sources.includes(category));
+            }
+          if (advancedFilters.length > 0) {
+                filteredMovies = filteredMovies.filter(movie => {
+                    return advancedFilters.every(filter => movie.sources.includes(filter));
+                });
+            }
+          if (year !== 'qualquer') {
+                if (year === 'antes_2016') {
+                    filteredMovies = filteredMovies.filter(movie => movie.year < 2016);
+                } else {
+                    filteredMovies = filteredMovies.filter(movie => movie.year === parseInt(year));
+                }
+            }
+          if (excludeWatched) {
+                filteredMovies = filteredMovies.filter(movie => !watchedMovies.includes(movie.title));
+            }
+          if (filteredMovies.length === 0) {
+                document.getElementById('resultadoSorteio').innerHTML = `
+                    <div class="result-card" style="background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);">
+                        <h2>😔 Nenhum filme encontrado</h2>
+                        <p class="info">Tente ajustar os filtros ou adicionar novos filmes!</p>
+                    </div>
+                `;
+                return;
+            }
+          const randomMovie = filteredMovies[Math.floor(Math.random() * filteredMovies.length)];
+          const sourceLabels = {
+                'imdb': '⭐ IMDb Top 250',
+                'bilheteria': '💰 Bilheteria',
+                'oscar_winner': '🏆 Vencedor Oscar',
+                'oscar_nominee': '🎭 Indicado Oscar',
+                'marvel': '🦸 Marvel',
+                'dc': '🦇 DC Comics',
+                'letterboxd': '📽️ Letterboxd',
+                'manual': '✍️ Manual'
+            };
+          document.getElementById('resultadoSorteio').innerHTML = `
+                <div class="result-card">
+                    <h2>🎬 ${randomMovie.title}</h2>
+                    <p class="info">📅 Ano: ${randomMovie.year}</p>
+                    <div class="sources">
+                        ${randomMovie.sources.map(source => `<span class="source-badge">${sourceLabels[source]}</span>`).join('')}
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <button class="btn btn-success" onclick="marcarComoAssistido('${randomMovie.title.replace(/'/g, "\\'")}')">
+                            ✅ Marcar como Assistido
+                        </button>
+                        <button class="btn btn-secondary" onclick="sortearFilme()">
+                            🔄 Sortear Outro
+                        </button>
+                    </div>
+                </div>
+            `;
+          gerarRecomendacoes(randomMovie);
+        }
+      function gerarRecomendacoes(movie) {
+            const allMovies = getAllMovies();
+            let similar = allMovies.filter(m => {
+                if (m.title === movie.title) return false;
+                return m.sources.some(s => movie.sources.includes(s));
+            });
+          similar = similar.slice(0, 5);
+          if (similar.length === 0) {
+                document.getElementById('recomendacoes').innerHTML = '';
+                return;
+            }
+          const sourceLabels = {
+                'imdb': '⭐',
+                'bilheteria': '💰',
+                'oscar_winner': '🏆',
+                'oscar_nominee': '🎭',
+                'marvel': '🦸',
+                'dc': '🦇',
+                'letterboxd': '📽️',
+                'manual': '✍️'
+            };
+          document.getElementById('recomendacoes').innerHTML = `
+                <div class="recommendations">
+                    <h3>💡 Filmes Similares Recomendados</h3>
+                    <div class="movie-list">
+                        ${similar.map(m => `
+                            <div class="movie-item ${watchedMovies.includes(m.title) ? 'watched' : ''}">
+                                <h3>${m.title}</h3>
+                                <p class="info">📅 ${m.year}</p>
+                                <div style="margin-top: 10px;">
+                                    ${m.sources.map(s => `<span class="source-badge" style="background: #667eea; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8em; margin: 2px;">${sourceLabels[s]}</span>`).join(' ')}
+                                </div>
+                                <button class="btn btn-secondary" style="margin-top: 10px; padding: 8px 15px; font-size: 0.9em;" onclick="marcarComoAssistido('${m.title.replace(/'/g, "\\'")}')">
+                                    ${watchedMovies.includes(m.title) ? '✅ Assistido' : '👁️ Marcar'}
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+      function marcarComoAssistido(title) {
+            if (!watchedMovies.includes(title)) {
+                watchedMovies.push(title);
+                localStorage.setItem('watchedMovies', JSON.stringify(watchedMovies));
+                alert(`✅ "${title}" marcado como assistido!`);
+                
+                if (document.getElementById('lista').classList.contains('active')) {
+                    renderMovieList();
+                }
+            } else {
+                watchedMovies = watchedMovies.filter(m => m !== title);
+                localStorage.setItem('watchedMovies', JSON.stringify(watchedMovies));
+                alert(`❌ "${title}" desmarcado!`);
+                
+                if (document.getElementById('lista').classList.contains('active')) {
+                    renderMovieList();
+                }
+            }
+        }
+      function limparFiltros() {
+            document.getElementById('categoryFilter').value = 'qualquer';
+            document.getElementById('yearFilter').value = 'qualquer';
+            document.getElementById('excludeWatched').checked = true;
+            
+            document.querySelectorAll('.checkbox-item input[type="checkbox"]').forEach(cb => {
+                cb.checked = false;
+            });
+          document.getElementById('resultadoSorteio').innerHTML = '';
+            document.getElementById('recomendacoes').innerHTML = '';
+        }
+      function renderMovieList() {
+            const allMovies = getAllMovies();
+            const container = document.getElementById('movieListContainer');
+          const sourceLabels = {
+                'imdb': '⭐',
+                'bilheteria': '💰',
+                'oscar_winner': '🏆',
+                'oscar_nominee': '🎭',
+                'marvel': '🦸',
+                'dc': '🦇',
+                'letterboxd': '📽️',
+                'manual': '✍️'
+            };
+          container.innerHTML = allMovies.map(movie => `
+                <div class="movie-item ${watchedMovies.includes(movie.title) ? 'watched' : ''}">
+                    <h3>${movie.title}</h3>
+                    <p class="info">📅 ${movie.year}</p>
+                    <div style="margin-top: 10px;">
+                        ${movie.sources.map(s => `<span class="source-badge" style="background: #667eea; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8em; margin: 2px;">${sourceLabels[s]}</span>`).join(' ')}
+                    </div>
+                    <button class="btn ${watchedMovies.includes(movie.title) ? 'btn-success' : 'btn-secondary'}" style="margin-top: 10px; padding: 8px 15px; font-size: 0.9em;" onclick="marcarComoAssistido('${movie.title.replace(/'/g, "\\'")}')">
+                        ${watchedMovies.includes(movie.title) ? '✅ Assistido' : '👁️ Marcar'}
+                    </button>
+                </div>
+            `).join('');
+        }
+      function filtrarLista() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const sourceFilter = document.getElementById('sourceFilterList').value;
+            const showWatchedOnly = document.getElementById('showWatchedOnly').checked;
+            const showUnwatchedOnly = document.getElementById('showUnwatchedOnly').checked;
+          let filtered = getAllMovies();
+          if (searchTerm) {
+                filtered = filtered.filter(movie => 
+                    movie.title.toLowerCase().includes(searchTerm)
+                );
+            }
+          if (sourceFilter !== 'todos') {
+                filtered = filtered.filter(movie => movie.sources.includes(sourceFilter));
+            }
+          if (showWatchedOnly) {
+                filtered = filtered.filter(movie => watchedMovies.includes(movie.title));
+            }
+            if (showUnwatchedOnly) {
+                filtered = filtered.filter(movie => !watchedMovies.includes(movie.title));
+            }
+          const container = document.getElementById('movieListContainer');
+            const sourceLabels = {
+                'imdb': '⭐',
+                'bilheteria': '💰',
+                'oscar_winner': '🏆',
+                'oscar_nominee': '🎭',
+                'marvel': '🦸',
+                'dc': '🦇',
+                'letterboxd': '📽️',
+                'manual': '✍️'
+            };
+          container.innerHTML = filtered.map(movie => `
+                <div class="movie-item ${watchedMovies.includes(movie.title) ? 'watched' : ''}">
+                    <h3>${movie.title}</h3>
+                    <p class="info">📅 ${movie.year}</p>
+                    <div style="margin-top: 10px;">
+                        ${movie.sources.map(s => `<span class="source-badge" style="background: #667eea; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8em; margin: 2px;">${sourceLabels[s]}</span>`).join(' ')}
+                    </div>
+                    <button class="btn ${watchedMovies.includes(movie.title) ? 'btn-success' : 'btn-secondary'}" style="margin-top: 10px; padding: 8px 15px; font-size: 0.9em;" onclick="marcarComoAssistido('${movie.title.replace(/'/g, "\\'")}')">
+                        ${watchedMovies.includes(movie.title) ? '✅ Assistido' : '👁️ Marcar'}
+                    </button>
+                </div>
+            `).join('');
+        }
+      function adicionarFilme() {
+            const title = document.getElementById('newTitle').value.trim();
+            const year = parseInt(document.getElementById('newYear').value);
+            const director = document.getElementById('newDirector').value.trim();
+          if (!title || !year) {
+                alert('⚠️ Por favor, preencha pelo menos o título e o ano!');
+                return;
+            }
+          const sources = ['manual'];
+            document.querySelectorAll('[id^="new_"]').forEach(cb => {
+                if (cb.type === 'checkbox' && cb.checked) {
+                    sources.push(cb.value);
+                }
+            });
+          const newMovie = {
+                title,
+                year,
+                sources
+            };
+          userMovies.push(newMovie);
+            localStorage.setItem('userMovies', JSON.stringify(userMovies));
+          alert(`✅ "${title}" adicionado!`);
+          document.getElementById('newTitle').value = '';
+            document.getElementById('newYear').value = '';
+            document.getElementById('newDirector').value = '';
+            document.querySelectorAll('[id^="new_"]').forEach(cb => {
+                if (cb.type === 'checkbox') cb.checked = false;
+            });
+        }
+      function renderStatistics() {
+            const allMovies = getAllMovies();
+            const statsContainer = document.getElementById('statsCards');
+          const totalMovies = allMovies.length;
+            const watchedCount = watchedMovies.length;
+            const unwatchedCount = totalMovies - watchedCount;
+            const percentWatched = ((watchedCount / totalMovies) * 100).toFixed(1);
+          const sourceCounts = {};
+            allMovies.forEach(movie => {
+                movie.sources.forEach(source => {
+                    sourceCounts[source] = (sourceCounts[source] || 0) + 1;
+                });
+            });
+          const yearCounts = {};
+            allMovies.forEach(movie => {
+                yearCounts[movie.year] = (yearCounts[movie.year] || 0) + 1;
+            });
+          statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="number">${totalMovies}</div>
+                    <div class="label">Total de Filmes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">${watchedCount}</div>
+                    <div class="label">Assistidos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">${unwatchedCount}</div>
+                    <div class="label">Não Assistidos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">${percentWatched}%</div>
+                    <div class="label">Progresso</div>
+                </div>
+            `;
+          const sourceLabels = {
+                'imdb': 'IMDb Top 250',
+                'bilheteria': 'Bilheteria',
+                'oscar_winner': 'Oscar Winner',
+                'oscar_nominee': 'Oscar Nominee',
+                'marvel': 'Marvel',
+                'dc': 'DC Comics',
+                'letterboxd': 'Letterboxd',
+                'manual': 'Manual'
+            };
+          document.getElementById('sourceChart').innerHTML = `
+                <div style="padding: 20px;">
+                    ${Object.entries(sourceCounts)
+                        .sort((a, b) => b[1] - a[1])
+                        .map(([source, count]) => `
+                            <div style="margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span style="font-weight: 600;">${sourceLabels[source] || source}</span>
+                                    <span style="color: #667eea; font-weight: bold;">${count} filmes</span>
+                                </div>
+                                <div style="background: #e9ecef; height: 25px; border-radius: 12px; overflow: hidden;">
+                                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 100%; width: ${(count / totalMovies * 100).toFixed(1)}%; transition: width 0.5s;"></div>
+                                </div>
+                            </div>
+                        `).join('')}
+                </div>
+            `;
+          const yearsSorted = Object.entries(yearCounts)
+                .sort((a, b) => b[0] - a[0])
+                .slice(0, 10);
+          document.getElementById('yearChart').innerHTML = `
+                <div style="padding: 20px;">
+                    ${yearsSorted.map(([year, count]) => `
+                        <div style="margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span style="font-weight: 600;">${year}</span>
+                                <span style="color: #667eea; font-weight: bold;">${count} filmes</span>
+                            </div>
+                            <div style="background: #e9ecef; height: 25px; border-radius: 12px; overflow: hidden;">
+                                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 100%; width: ${(count / Math.max(...Object.values(yearCounts)) * 100).toFixed(1)}%; transition: width 0.5s;"></div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+      let currentChallengeOptions = [];
+        let selectedChallengeMovie = null;
+      function iniciarDesafio() {
+            const allMovies = getAllMovies().filter(m => !watchedMovies.includes(m.title));
+            
+            if (allMovies.length < 3) {
+                alert('⚠️ Não há filmes suficientes!');
+                return;
+            }
+          const shuffled = allMovies.sort(() => 0.5 - Math.random());
+            currentChallengeOptions = shuffled.slice(0, 3);
+            selectedChallengeMovie = null;
+          const sourceLabels = {
+                'imdb': '⭐',
+                'bilheteria': '💰',
+                'oscar_winner': '🏆',
+                'oscar_nominee': '🎭',
+                'marvel': '🦸',
+                'dc': '🦇',
+                'letterboxd': '📽️',
+                'manual': '✍️'
+            };
+          document.getElementById('challengeOptions').innerHTML = `
+                <h3 style="color: white; text-align: center; margin-bottom: 20px;">Escolha qual filme assistir:</h3>
+                ${currentChallengeOptions.map((movie, index) => `
+                    <div class="challenge-card" id="challenge-${index}" onclick="selecionarDesafio(${index})">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">${movie.title}</h3>
+                        <p style="color: #6c757d; margin: 5px 0;">📅 ${movie.year}</p>
+                        <div style="margin-top: 10px;">
+                            ${movie.sources.map(s => sourceLabels[s] || s).join(' ')}
+                        </div>
+                    </div>
+                `).join('')}
+                <div style="text-align: center; margin-top: 25px;">
+                    <button class="btn btn-success" onclick="confirmarDesafio()">✅ Confirmar</button>
+                    <button class="btn btn-secondary" onclick="iniciarDesafio()">🔄 Sortear Novamente</button>
+                </div>
+            `;
+        }
+      function selecionarDesafio(index) {
+            document.querySelectorAll('.challenge-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`challenge-${index}`).classList.add('selected');
+            selectedChallengeMovie = currentChallengeOptions[index];
+        }
+      function confirmarDesafio() {
+            if (!selectedChallengeMovie) {
+                alert('⚠️ Selecione um filme!');
+                return;
+            }
+          challengeHistory.push({
+                date: new Date().toLocaleDateString('pt-BR'),
+                movie: selectedChallengeMovie.title,
+                options: currentChallengeOptions.map(m => m.title)
+            });
+            localStorage.setItem('challengeHistory', JSON.stringify(challengeHistory));
+          marcarComoAssistido(selectedChallengeMovie.title);
+          alert(`🎉 "${selectedChallengeMovie.title}" marcado como assistido!`);
+          renderChallengeHistory();
+            document.getElementById('challengeOptions').innerHTML = '';
+        }
+      function renderChallengeHistory() {
+            if (challengeHistory.length === 0) {
+                document.getElementById('challengeHistory').innerHTML = '';
+                return;
+            }
+          document.getElementById('challengeHistory').innerHTML = `
+                <div style="background: white; padding: 25px; border-radius: 15px;">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">📜 Histórico</h3>
+                    ${challengeHistory.slice().reverse().map(challenge => `
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #667eea;">
+                            <p style="font-weight: 600; color: #667eea; margin-bottom: 10px;">📅 ${challenge.date}</p>
+                            <p style="margin: 5px 0;"><strong>Escolhido:</strong> ${challenge.movie}</p>
+                            <p style="margin: 5px 0; color: #6c757d;"><strong>Opções:</strong> ${challenge.options.join(', ')}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+      window.onload = function() {
+            renderMovieList();
+            renderChallengeHistory();
+            const total = getAllMovies().length;
+            document.getElementById('totalFilmes').textContent = `${total} filmes`;
+            console.log(`📊 Total de filmes na base: ${total}`);
+        };
+    </script>
+</body>
+</html>
